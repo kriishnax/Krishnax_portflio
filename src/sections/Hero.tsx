@@ -124,7 +124,7 @@ function Hero() {
             className="relative  rounded-[40px] border border-black/10 bg-white p-4 shadow-2xl"
           >
             <img
-              src="/your-image.webp"
+              src="/your-image.svg"
               alt="profile"
               className="h-[520px] w-full rounded-[32px] object-cover lg:w-[430px]"
             />
