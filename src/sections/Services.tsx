@@ -4,125 +4,120 @@ import {
   FiLayout,
   FiSmartphone,
   FiDatabase,
+  FiArrowUpRight,
 } from "react-icons/fi";
-
 import Container from "../components/Container";
+import type { ThemeProps } from "../types/theme";
 
 const services = [
   {
+    code: "01",
     icon: <FiCode />,
     title: "Frontend Development",
     description:
-      "Building responsive and modern websites using React, Tailwind CSS, and TypeScript.",
+      "Building responsive, high-performance websites and web apps using React, TypeScript, and Tailwind CSS.",
   },
-
   {
+    code: "02",
     icon: <FiLayout />,
     title: "UI/UX Design",
     description:
-      "Designing clean interfaces with premium layouts, smooth interactions, and strong visual hierarchy.",
+      "Designing clean interfaces with strong visual hierarchy, smooth motion, and intuitive user flows.",
   },
-
   {
+    code: "03",
     icon: <FiSmartphone />,
-    title: "Responsive Design",
+    title: "Mobile App Development",
     description:
-      "Creating layouts optimized for desktop, tablet, and mobile devices with pixel-perfect responsiveness.",
+      "Building cross-platform Android and iOS applications using React Native and Expo Router.",
   },
-
   {
+    code: "04",
     icon: <FiDatabase />,
-    title: "Backend & Database",
+    title: "Backend & Databases",
     description:
-      "Working with APIs, databases, authentication systems, and scalable backend integrations.",
+      "Developing REST APIs, relational schemas, and authentication systems with PHP, MySQL, and Node.js.",
   },
 ];
 
-function Services() {
-  return (
-    <section
-      id="services"
-      className="relative overflow-hidden py-24 lg:py-32"
-    >
-      <Container>
-        
-        {/* Heading */}
-        <div className="mb-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          
-          <div>
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-black/40">
-              Services
-            </p>
+function Services({ darkMode }: ThemeProps) {
+  const cardSurface = darkMode
+    ? "bg-[#1A1A1A] bento-card-dark text-white"
+    : "bg-[#DCDCDC] bento-card-light text-[#111111]";
+  const subText = darkMode ? "text-white/60" : "text-black/60";
+  const badgeBorder = darkMode ? "border-white/20" : "border-black/20";
 
-            <h2
-              className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-              style={{ fontFamily: "Space Grotesk" }}
-            >
-              Creating modern digital experiences with clean design and smooth interactions.
-            </h2>
+  return (
+    <section id="services" className="py-3 sm:py-5">
+      <Container>
+        <div className="rounded-[38px] bg-[#0B0B0B] p-2.5 sm:rounded-[44px] sm:p-3.5">
+          <div
+            className={`mb-2.5 flex flex-col justify-between gap-4 rounded-[28px] p-7 sm:mb-3 sm:flex-row sm:items-end sm:p-10 ${cardSurface}`}
+          >
+            <div>
+              <p className={`text-xs font-medium ${subText}`}>Services</p>
+              <h2 className="font-mono-display mt-2 text-2xl font-bold uppercase tracking-wide sm:text-4xl">
+                WHAT I BUILD
+              </h2>
+            </div>
+
+            <p className={`max-w-md text-sm leading-7 ${subText}`}>
+              Focused on building scalable, responsive, and visually engaging
+              web and mobile products.
+            </p>
           </div>
 
-          <p className="max-w-md text-base leading-7 text-black/55">
-            Focused on building scalable, responsive, and visually engaging websites with modern technologies.
-          </p>
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
+            {services.map((service, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                viewport={{ once: true }}
+                className={`group flex flex-col justify-between rounded-[28px] p-7 transition duration-300 hover:-translate-y-1 ${cardSurface}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl ${
+                        darkMode
+                          ? "bg-white text-black"
+                          : "bg-[#0B0B0B] text-white"
+                      }`}
+                    >
+                      {service.icon}
+                    </span>
 
-        </div>
+                    <span className={`font-mono-display text-xs ${subText}`}>
+                      /{service.code}
+                    </span>
+                  </div>
 
-        {/* Services Grid */}
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-[32px] border border-black/10 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
-            >
-              
-              {/* Hover Gradient */}
-              <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-black/5 blur-3xl"></div>
-              </div>
+                  <h3 className="font-mono-display mt-8 text-lg font-bold uppercase tracking-wide">
+                    {service.title}
+                  </h3>
 
-              {/* Icon */}
-              <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-black text-2xl text-white">
-                {service.icon}
-              </div>
+                  <p className={`mt-3 text-sm leading-7 ${subText}`}>
+                    {service.description}
+                  </p>
+                </div>
 
-              {/* Content */}
-              <div className="relative z-10 mt-8">
-                
-                <h3 className="text-2xl font-bold">
-                  {service.title}
-                </h3>
-
-                <p className="mt-4 text-base leading-7 text-black/60">
-                  {service.description}
-                </p>
-
-              </div>
-
-              {/* Bottom Line */}
-              <div className="relative z-10 mt-10 h-[1px] w-full bg-black/10"></div>
-
-              {/* Learn More */}
-              <div className="relative z-10 mt-5 flex items-center justify-between">
-                
-                <span className="text-sm font-medium text-black/50">
-                  Modern Solution
-                </span>
-
-                <button className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium transition hover:bg-black hover:text-white">
-                  Explore
-                </button>
-
-              </div>
-
-            </motion.div>
-          ))}
-
+                <div className="mt-8 flex items-center justify-between border-t border-current/10 pt-5">
+                  <span className={`font-mono-display text-[11px] uppercase ${subText}`}>
+                    Modern Stack
+                  </span>
+                  <a
+                    href="#contact"
+                    aria-label={`Explore ${service.title}`}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border transition duration-300 group-hover:rotate-45 ${badgeBorder}`}
+                  >
+                    <FiArrowUpRight />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

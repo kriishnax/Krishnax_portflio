@@ -1,116 +1,107 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlus, FiMinus } from "react-icons/fi";
-
 import Container from "../components/Container";
+import type { ThemeProps } from "../types/theme";
 
 const faqs = [
   {
     question: "What technologies do you work with?",
     answer:
-      "I mainly work with React, TypeScript, Tailwind CSS, Framer Motion, Node.js, and modern frontend technologies.",
+      "I mainly work with React, TypeScript, Tailwind CSS, React Native (Expo), Framer Motion, PHP, and MySQL.",
   },
-
   {
-    question: "Do you create fully responsive websites?",
+    question: "Do you build both web and mobile applications?",
     answer:
-      "Yes. Every project is optimized for desktop, tablet, and mobile devices with responsive layouts and clean user experiences.",
+      "Yes. I build responsive web applications as well as cross-platform mobile apps for Android and iOS using React Native and Expo.",
   },
-
   {
-    question: "Can you redesign existing websites?",
+    question: "Can you redesign an existing website or app?",
     answer:
-      "Absolutely. I can modernize old websites with improved UI/UX, animations, responsiveness, and cleaner design systems.",
+      "Absolutely. I can modernize existing interfaces with improved UI/UX, animations, responsiveness, and cleaner component architecture.",
   },
-
   {
-    question: "Do you work on UI/UX design too?",
+    question: "Are you available for freelance projects or SDE roles?",
     answer:
-      "Yes. I focus on both frontend development and UI/UX design to create visually engaging and user-friendly experiences.",
+      "Yes—I am open to freelance projects, internships, and software development opportunities.",
   },
 ];
 
-function FAQ() {
+function FAQ({ darkMode }: ThemeProps) {
   const [active, setActive] = useState<number | null>(0);
 
+  const cardSurface = darkMode
+    ? "bg-[#1A1A1A] bento-card-dark text-white"
+    : "bg-[#DCDCDC] bento-card-light text-[#111111]";
+  const subText = darkMode ? "text-white/60" : "text-black/60";
+  const badgeBorder = darkMode ? "border-white/20" : "border-black/20";
+
   return (
-    <section
-      id="faq"
-      className="relative overflow-hidden py-24 lg:py-32"
-    >
+    <section id="faq" className="py-3 sm:py-5">
       <Container>
+        <div className="rounded-[38px] bg-[#0B0B0B] p-2.5 sm:rounded-[44px] sm:p-3.5">
+          <div className="grid gap-2.5 sm:gap-3 lg:grid-cols-12">
+            <div
+              className={`flex flex-col justify-between rounded-[28px] p-7 sm:p-10 lg:col-span-4 ${cardSurface}`}
+            >
+              <div>
+                <p className={`text-xs font-medium ${subText}`}>FAQ</p>
+                <h2 className="font-mono-display mt-2 text-2xl font-bold uppercase leading-snug tracking-wide sm:text-3xl">
+                  COMMON QUESTIONS
+                </h2>
+              </div>
 
-        {/* Heading */}
-        <div className="mb-16 text-center">
-          
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-black/40">
-            FAQ
-          </p>
+              <p className={`mt-6 text-sm leading-7 ${subText}`}>
+                Answers to frequently asked questions about my stack, workflow,
+                and availability.
+              </p>
+            </div>
 
-          <h2
-            className="mx-auto max-w-4xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-            style={{ fontFamily: "Space Grotesk" }}
-          >
-            Frequently asked questions about my work and development process.
-          </h2>
+            <div className="flex flex-col gap-2.5 sm:gap-3 lg:col-span-8">
+              {faqs.map((faq, index) => {
+                const isOpen = active === index;
 
-        </div>
-
-        {/* FAQ Items */}
-        <div className="mx-auto max-w-4xl space-y-5">
-          
-          {faqs.map((faq, index) => {
-            const isOpen = active === index;
-
-            return (
-              <motion.div
-                key={index}
-                layout
-                className="overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-sm"
-              >
-                
-                {/* Question */}
-                <button
-                  onClick={() =>
-                    setActive(isOpen ? null : index)
-                  }
-                  className="flex w-full items-center justify-between gap-6 p-6 text-left md:p-8"
-                >
-                  
-                  <h3 className="text-lg font-semibold md:text-xl">
-                    {faq.question}
-                  </h3>
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10">
-                    {isOpen ? <FiMinus /> : <FiPlus />}
-                  </div>
-
-                </button>
-
-                {/* Answer */}
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                return (
+                  <div
+                    key={index}
+                    className={`overflow-hidden rounded-[28px] ${cardSurface}`}
+                  >
+                    <button
+                      onClick={() => setActive(isOpen ? null : index)}
+                      className="flex w-full items-center justify-between gap-4 p-6 text-left sm:p-7"
                     >
-                      
-                      <div className="px-6 pb-6 md:px-8 md:pb-8">
-                        <p className="max-w-3xl text-base leading-8 text-black/60">
-                          {faq.answer}
-                        </p>
-                      </div>
+                      <h3 className="font-mono-display text-sm font-bold uppercase tracking-wide sm:text-base">
+                        {faq.question}
+                      </h3>
 
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${badgeBorder}`}
+                      >
+                        {isOpen ? <FiMinus /> : <FiPlus />}
+                      </span>
+                    </button>
 
-              </motion.div>
-            );
-          })}
-
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          <div className="px-6 pb-6 sm:px-7 sm:pb-7">
+                            <p className={`text-sm leading-7 ${subText}`}>
+                              {faq.answer}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </Container>
     </section>
