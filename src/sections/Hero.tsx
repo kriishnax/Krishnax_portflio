@@ -333,7 +333,7 @@ useEffect(() => {
               <div className="mt-5 grid grid-cols-3 gap-2.5">
                 <div className="overflow-hidden rounded-2xl border border-current/10">
                   <img
-                    src="/proj3.png"
+                    src="/restora.png"
                     alt="Mobile UI preview"
                     className="h-20 w-full object-cover transition duration-500 group-hover:scale-110"
                   />
@@ -347,7 +347,7 @@ useEffect(() => {
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-current/10">
                   <img
-                    src="/gallery1.jpg"
+                    src="/gallery1.webp"
                     alt="UI concept"
                     className="h-20 w-full object-cover transition duration-500 group-hover:scale-110"
                   />

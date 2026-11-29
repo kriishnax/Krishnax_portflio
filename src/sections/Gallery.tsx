@@ -5,8 +5,8 @@ import type { ThemeProps } from "../types/theme";
 const galleryImages = [
   { src: "/gallery1.webp", label: "Minimalist Interface Study" },
   { src: "/mobile-product.webp", label: "Mobile Product Concept" },
-  { src: "/gallery3.jpg", label: "Typography & Grid Exploration" },
   { src: "/gallery4.webp", label: "Visual Design Study" },
+  { src: "/gallery3.jpg", label: "Typography & Grid Exploration" },
 ];
 
 function Gallery({ darkMode }: ThemeProps) {

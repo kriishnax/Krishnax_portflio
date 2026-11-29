@@ -4,12 +4,23 @@ import Container from "../components/Container";
 import type { ThemeProps } from "../types/theme";
 
 const projects = [
+   {
+  tag: "WEB & UI // 2026",
+  title: "KriAde – Digital Solutions & Creative Development",
+  description:
+    "A creative digital studio delivering modern web experiences and mobile applications through thoughtful design, innovative technology, and user-focused development.",
+  image:
+    "/kriade.png",
+  tech: ["React", "TypeScript", "Tailwind CSS", "Lucide Icons"],
+  live: "https://kriade.co.in",
+  github: "https://github.com/kriishnax",
+},
   {
     tag: "MOBILE APP // 2026",
     title: "Platra – Smart Outreach & Placement Tracker",
     description:
       "A React Native & Expo Router mobile app built to track internship and placement pipelines, featuring a Smart JD Keyword Extractor that turns pasted job descriptions into tailored cold emails and LinkedIn referral notes.",
-    image: "/proj3.png",
+    image: "/platra.png",
     tech: ["React Native", "Expo Router", "TypeScript", "AsyncStorage"],
     live: "https://github.com/kriishnax",
     github: "https://github.com/kriishnax",
@@ -19,7 +30,7 @@ const projects = [
     title: "Restora – Restaurant POS & Table Management",
     description:
       "A full-stack restaurant management platform and Expo mobile POS powered by PHP 8+ and MySQL, supporting live table status, dine-in order capture, Cash/UPI/Card settlement, and instant invoice generation.",
-    image: "/Proj2.png",
+    image: "/restora.png",
     tech: ["PHP 8", "MySQL", "React Native", "Bootstrap 5"],
     live: "https://github.com/kriishnax",
     github: "https://github.com/kriishnax",
@@ -34,17 +45,7 @@ const projects = [
     live: "https://github.com/kriishnax/Travito",
     github: "https://github.com/kriishnax/Travito",
   },
-  {
-    tag: "WEB & UI // 2026",
-    title: "TaskFlow – Mobile-Responsive To-Do App",
-    description:
-      "A fast, distraction-free task manager built with React, TypeScript, and local persistence with clean filtering and responsive mobile ergonomics.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Lucide Icons"],
-    live: "https://github.com/kriishnax",
-    github: "https://github.com/kriishnax",
-  },
+
 ];
 
 function Projects({ darkMode }: ThemeProps) {
